@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraper - Stack Data Structure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Side: Web Scraper Application -->
+        <div class="left-panel">
+            <div class="header">
+                <h1>Deep-Link<br>Navigator</h1>
+                <p class="subtitle">LIFO Stack-Based Web Crawler</p>
+            </div>
+
+            <div class="scraper-controls">
+                <div class="input-group">
+                    <label for="urlInput">Target URL</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="urlInput"
+                            placeholder="youtube.com, github.com, example.com..."
+                            autocomplete="off"
+                        >
+                        <button id="pushBtn" class="btn btn-primary">
+                            <span class="btn-icon">↑</span>
+                            Push to Stack
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="scrapeBtn" class="btn btn-scrape">
+                        <span class="btn-icon">🔍</span>
+                        Scrape & Discover
+                    </button>
+                    <button id="clearBtn" class="btn btn-clear">
+                        <span class="btn-icon">⟲</span>
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stackSize">0</div>
+                        <div class="stat-label">Stack Size</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="visitedCount">0</div>
+                        <div class="stat-label">Visited</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrape-log">
+                <h3>Scraping History</h3>
+                <div id="scrapeHistory" class="history-list"></div>
+            </div>
+
+            <div class="info-box">
+                <h4>How It Works</h4>
+                <ol>
+                    <li><strong>Push</strong> a URL onto the stack</li>
+                    <li><strong>Scrape</strong> to visit the top URL and discover links</li>
+                    <li>New links are automatically <strong>pushed</strong> onto the stack</li>
+                    <li>Uses <strong>Depth-First Search</strong> (LIFO strategy)</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Right Side: Stack Visualization -->
+        <div class="right-panel">
+            <div class="stack-header">
+                <h2>Stack Visualization</h2>
+                <p class="stack-subtitle">LIFO: Last In, First Out</p>
+            </div>
+
+            <div class="stack-controls">
+                <button id="popBtn" class="btn btn-pop" disabled>
+                    <span class="btn-icon">↓</span>
+                    Pop from Top
+                </button>
+            </div>
+
+            <div class="stack-container">
+                <div class="stack-pointer">
+                    <span>← TOP</span>
+                </div>
+                <div id="stackDisplay" class="stack-display">
+                    <div class="empty-state">
+                        <div class="empty-icon">📚</div>
+                        <p>Stack is empty</p>
+                        <p class="empty-hint">Add a URL to begin</p>
+                    </div>
+                </div>
+                <div class="stack-base">
+                    <span>BASE</span>
+                </div>
+            </div>
+
+            <div class="status-messages">
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
